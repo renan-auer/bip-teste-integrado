@@ -1,0 +1,81 @@
+<div class="form-container">
+  <h2>💸 Transferir Saldo</h2>
+
+  <div class="alert alert-success" *ngIf="success">
+    ✅ Transferência realizada com sucesso!
+  </div>
+
+  <div class="alert alert-error" *ngIf="error">
+    ❌ {{ error }}
+  </div>
+
+  <form (ngSubmit)="onSubmit()" #transferenciaForm="ngForm">
+    <div class="form-group">
+      <label for="origem">De (Origem): *</label>
+      <select 
+        id="origem"
+        name="origemId"
+        [(ngModel)]="transferencia.origemId" 
+        class="form-control"
+        required>
+        <option value="0">Selecione...</option>
+        <option *ngFor="let b of beneficios" [value]="b.id">
+          {{ b.nome }} - {{ formatarMoeda(b.saldo) }}
+        </option>
+      </select>
+      <small *ngIf="transferencia.origemId > 0" class="saldo-info">
+        💰 Saldo disponível: {{ formatarMoeda(getSaldoBeneficio(transferencia.origemId)) }}
+      </small>
+    </div>
+
+    <div class="transfer-icon">➡️</div>
+
+    <div class="form-group">
+      <label for="destino">Para (Destino): *</label>
+      <select 
+        id="destino"
+        name="destinoId"
+        [(ngModel)]="transferencia.destinoId" 
+        class="form-control"
+        required>
+        <option value="0">Selecione...</option>
+        <option *ngFor="let b of beneficios" [value]="b.id">
+          {{ b.nome }} - {{ formatarMoeda(b.saldo) }}
+        </option>
+      </select>
+      <small *ngIf="transferencia.destinoId > 0" class="saldo-info">
+        💰 Saldo atual: {{ formatarMoeda(getSaldoBeneficio(transferencia.destinoId)) }}
+      </small>
+    </div>
+
+    <div class="form-group">
+      <label for="valor">Valor: *</label>
+      <input 
+        type="number" 
+        id="valor"
+        name="valor"
+        [(ngModel)]="transferencia.valor" 
+        class="form-control valor-input"
+        step="0.01"
+        min="0.01"
+        required
+        placeholder="0.00">
+    </div>
+
+    <div class="form-actions">
+      <button 
+        type="submit" 
+        class="btn btn-primary"
+        [disabled]="loading || !transferenciaForm.valid">
+        {{ loading ? '⏳ Transferindo...' : '💸 Transferir' }}
+      </button>
+      <button 
+        type="button" 
+        class="btn btn-secondary"
+        (click)="limparFormulario()"
+        [disabled]="loading">
+        🔄 Limpar
+      </button>
+    </div>
+  </form>
+</div>

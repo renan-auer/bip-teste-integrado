@@ -1,0 +1,59 @@
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.header {
+  background: white;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  padding: 20px;
+}
+
+.header h1 {
+  margin: 0 0 15px 0;
+  color: #333;
+  text-align: center;
+}
+
+.nav {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.nav a {
+  padding: 10px 20px;
+  text-decoration: none;
+  color: #667eea;
+  border-radius: 5px;
+  transition: all 0.3s;
+  font-weight: 500;
+}
+
+.nav a:hover {
+  background: #f0f0f0;
+}
+
+.nav a.active {
+  background: #667eea;
+  color: white;
+}
+
+.main-content {
+  flex: 1;
+  padding: 30px 20px;
+}
+
+.footer {
+  background: rgba(0,0,0,0.2);
+  color: white;
+  text-align: center;
+  padding: 15px;
+}
+
+.footer p {
+  margin: 0;
+  font-size: 14px;
+}
